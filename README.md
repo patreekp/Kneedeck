@@ -27,10 +27,13 @@ More in the [documentation](docs/index.md).
 
 ## Get started
 
+Download from [Releases](https://github.com/patreekp/kneedeck/releases): the Windows zip, the Android APK; the Docker
+image is `ghcr.io/patreekp/kneedeck`.
+
 | You fly on… | Run |
 |---|---|
 | one Windows PC (simulator + Kneedeck) | `Kneedeck.exe`: double-click; an icon appears in the system tray with the address and a QR code for the tablet. |
-| a simulator PC + a home server | the server in **Docker** on the home server, and `Kneedeck Agent.exe` on the simulator PC (it sends the Little Navmap data, your plans and the live position). |
+| a simulator PC + a home server | the server in **Docker** on the home server ([compose file](packaging/docker-compose.example.yml)), and `Kneedeck Agent.exe` on the simulator PC (it sends the Little Navmap data, your plans and the live position). |
 | a browser only, to try it | from source, with the demo data below. |
 
 On the tablet: open the address shown by the server in any browser, or install the **Android app**

@@ -2,7 +2,8 @@
 # Builds android/Kneedeck.apk without Gradle: aapt2 -> javac -> d8 -> zipalign -> apksigner.
 # Needs: Android SDK (build-tools 34+, platform android-33), JDK 11+.
 # Usage (Git Bash or Linux):  sh android/build.sh      then:  adb install -r android/Kneedeck.apk
-# Signing: a local debug key (android/kneedeck-debug.keystore, never committed). The release key comes later.
+# Signing: a local debug key (android/kneedeck-debug.keystore, never committed), or the release key when
+# KNEEDECK_KEYSTORE is set (the release workflow does that; see docs/reference/development.md).
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
 SDK="${ANDROID_HOME:-${LOCALAPPDATA:-$HOME}/Android/Sdk}"
@@ -25,12 +26,21 @@ javac --release 8 -nowarn -cp "$JAR" -d "$B/classes" $(find "$HERE/src" "$B/gen"
 ( cd "$B/dex" && jar uf "$B/base.apk" classes.dex )
 "$BT/zipalign" -f -p 4 "$B/base.apk" "$B/aligned.apk"
 
-KS="$HERE/kneedeck-debug.keystore"
-if [ ! -f "$KS" ]; then
-  keytool -genkeypair -keystore "$KS" -storepass android -keypass android -alias kneedeck \
-    -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Kneedeck debug" >/dev/null 2>&1
+if [ -n "$KNEEDECK_KEYSTORE" ]; then
+  # release key: KNEEDECK_KEYSTORE (file), KNEEDECK_KEYSTORE_PASS, KNEEDECK_KEY_ALIAS, KNEEDECK_KEY_PASS (optional)
+  [ -n "$KNEEDECK_KEYSTORE_PASS" ] || { echo "KNEEDECK_KEYSTORE_PASS is not set"; exit 1; }
+  export KNEEDECK_KEY_PASS="${KNEEDECK_KEY_PASS:-$KNEEDECK_KEYSTORE_PASS}"
+  "$BT/apksigner$EXT" sign --ks "$KNEEDECK_KEYSTORE" --ks-key-alias "${KNEEDECK_KEY_ALIAS:-kneedeck}" \
+    --ks-pass env:KNEEDECK_KEYSTORE_PASS --key-pass env:KNEEDECK_KEY_PASS \
+    --out "$HERE/Kneedeck.apk" "$B/aligned.apk"
+else
+  KS="$HERE/kneedeck-debug.keystore"
+  if [ ! -f "$KS" ]; then
+    keytool -genkeypair -keystore "$KS" -storepass android -keypass android -alias kneedeck \
+      -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Kneedeck debug" >/dev/null 2>&1
+  fi
+  "$BT/apksigner$EXT" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android \
+    --out "$HERE/Kneedeck.apk" "$B/aligned.apk"
 fi
-"$BT/apksigner$EXT" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android \
-  --out "$HERE/Kneedeck.apk" "$B/aligned.apk"
 "$BT/apksigner$EXT" verify "$HERE/Kneedeck.apk"
 ls -la "$HERE/Kneedeck.apk"

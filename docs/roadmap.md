@@ -11,7 +11,7 @@ Status: early access (0.0.x), no public release yet.
 | **Final acceptance** | The Windows build on a really clean PC (no Python, no Little Navmap): a new user installs and flies with a double-click. |
 | **Charts by amdbgen** | Done; to be confirmed on more simulator setups. |
 | **Android app: file picker** | Uploads and PDF import from inside the app; to be confirmed on more devices. |
-| **First public release** | Builds attached to GitHub Releases (Windows zip, Docker image, signed APK), built by CI. |
+| **First public release** | Windows zip, signed APK and Docker image built by CI on a version tag, attached to GitHub Releases. |
 
 ## Done
 
@@ -53,7 +53,7 @@ Status: early access (0.0.x), no public release yet.
 | **SimBrief** | The latest OFP as a plan source, like any other (P8). |
 | **ChartFox** | Charts downloaded by the server when nothing local exists (P5b). On hold: its API needs a developer account and its terms must be checked first. |
 | **Volanta** | Logbook / tour import. On hold until there is an export file to work from (no public format). |
-| **Release tooling** | CI building the three artifacts on a tag; update check against GitHub Releases (opt-out); signed release APK. |
+| **Update check** | Tell the user when a newer version is on GitHub Releases (opt-out). |
 | **Configuration: about and backup** | Version, logs, a diagnostic bundle, export / import of the settings. |
 | **Alternates finder** | Suggest alternates near the destination using the aircraft profile's minimum runway. |
 

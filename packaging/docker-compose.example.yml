@@ -1,11 +1,13 @@
-# Example for running Kneedeck on a Linux home server.
-# Put the repository in ./src next to this file, then:  docker compose up -d --build
+# Example for running Kneedeck on a Linux home server (amd64 or arm64).
+# Save it as docker-compose.yml in an empty folder, then:  docker compose up -d
+# Update:  docker compose pull && docker compose up -d
 services:
   kneedeck:
-    build:
-      context: ./src
-      dockerfile: packaging/Dockerfile
-    image: kneedeck:local
+    image: ghcr.io/patreekp/kneedeck:latest     # or a fixed version, e.g. ghcr.io/patreekp/kneedeck:0.0.1
+    # to build from source instead: put the repository in ./src and use  docker compose up -d --build
+    # build:
+    #   context: ./src
+    #   dockerfile: packaging/Dockerfile
     container_name: kneedeck
     restart: unless-stopped
     network_mode: host          # HTTP on 7520 + LAN discovery for the app (UDP 47520); without it use

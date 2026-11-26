@@ -1,5 +1,11 @@
 # Getting started
 
+Downloads are on the [Releases](https://github.com/patreekp/kneedeck/releases) page: the Windows zip (server and
+agent), the Android APK, and the Docker image `ghcr.io/patreekp/kneedeck`.
+
+The Windows files are not code-signed: on the first start SmartScreen may show "Windows protected your PC"; choose
+*More info* → *Run anyway*.
+
 ## 1. Choose where the server runs
 
 **One PC.** The simulator and Kneedeck on the same Windows PC. Unzip the Windows build and double-click
@@ -10,9 +16,10 @@ database and logbook directly on this PC, if Little Navmap is installed.
 **Simulator PC + home server.** The server runs all the time on a home server (Docker, Linux or Windows), the
 simulator PC runs only the small **agent**:
 
-1. On the server: copy the repository to `./src` next to
-   [`packaging/docker-compose.example.yml`](../../packaging/docker-compose.example.yml) (renamed `docker-compose.yml`)
-   and run `docker compose up -d --build`. The server listens on port **7520**; settings and data go to `./data`.
+1. On the server: save [`packaging/docker-compose.example.yml`](../../packaging/docker-compose.example.yml) as
+   `docker-compose.yml` in an empty folder and run `docker compose up -d` (update later with
+   `docker compose pull && docker compose up -d`). The server listens on port **7520**; settings and data go to
+   `./data`.
 2. On the simulator PC: double-click `Kneedeck Agent.exe` (it is in the same Windows build). It finds the server on the
    network, then every 30 s sends what changed: the Little Navmap database and logbook, your saved flight plans; with
    the simulator running it relays the live position. See [The simulator link](simulator.md).
@@ -24,7 +31,7 @@ simulator PC runs only the small **agent**:
 - **Any browser**: open the address shown in the tray menu or in `/config` → *Connect a tablet*, e.g.
   `http://192.168.1.20:7520/`. Scan the QR code shown there with the tablet's camera.
 - **Android app** (recommended on old tablets: full screen, screen kept on, its own PDF viewer for charts): install
-  the APK; it finds the server on the network by itself, or you type the address. The round button at the top right
+  the APK from the Releases page (allow "install unknown apps" for the browser or file manager); it finds the server on the network by itself, or you type the address. The round button at the top right
   opens *Settings* (the configuration page) and *Change server*.
 
 The tablet keeps nothing important: everything is on the server, so several tablets show the same flight.
