@@ -105,6 +105,8 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/build-push-action@v6
+        env:
+          DOCKER_BUILD_RECORD_UPLOAD: false
         with:
           context: .
           file: packaging/Dockerfile
@@ -124,9 +126,13 @@ jobs:
     permissions:
       contents: write
     steps:
+      # only the two build artifacts (build-push-action also uploads a *.dockerbuild record)
       - uses: actions/download-artifact@v4
         with:
-          merge-multiple: true
+          name: windows
+      - uses: actions/download-artifact@v4
+        with:
+          name: android
       - id: img
         run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
       - uses: softprops/action-gh-release@v2
