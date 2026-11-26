@@ -1,0 +1,111 @@
+{
+  "aircraft": "Generic single-engine piston (example)",
+  "note": "Example written for Kneedeck. Not taken from any aircraft manual: always use the checklist of your aircraft.",
+  "chapters": [
+    {
+      "title": "Normal procedures",
+      "sections": [
+        {"title": "Before start", "items": [
+          {"k": "item", "t": "Preflight inspection", "v": "COMPLETE"},
+          {"k": "item", "t": "Seats, belts", "v": "ADJUSTED, LOCKED"},
+          {"k": "item", "t": "Parking brake", "v": "SET"},
+          {"k": "item", "t": "Circuit breakers", "v": "CHECK IN"},
+          {"k": "item", "t": "Avionics master", "v": "OFF"},
+          {"k": "item", "t": "Fuel selector", "v": "BOTH / FULLEST TANK"}
+        ]},
+        {"title": "Engine start", "items": [
+          {"k": "item", "t": "Mixture", "v": "RICH"},
+          {"k": "item", "t": "Throttle", "v": "OPEN 1/4 INCH"},
+          {"k": "item", "t": "Master switch", "v": "ON"},
+          {"k": "item", "t": "Beacon", "v": "ON"},
+          {"k": "item", "t": "Propeller area", "v": "CLEAR", "imp": true},
+          {"k": "item", "t": "Starter", "v": "ENGAGE"},
+          {"k": "item", "t": "Oil pressure", "v": "GREEN WITHIN 30 s", "imp": true},
+          {"k": "item", "t": "Avionics master", "v": "ON"}
+        ]},
+        {"title": "Before taxi", "items": [
+          {"k": "item", "t": "ATIS / weather", "v": "RECEIVED"},
+          {"k": "item", "t": "Altimeter", "v": "SET"},
+          {"k": "item", "t": "Flight plan / GPS", "v": "LOADED"},
+          {"k": "item", "t": "Transponder", "v": "SET"},
+          {"k": "item", "t": "Taxi light", "v": "ON"},
+          {"k": "item", "t": "Brakes", "v": "CHECK"}
+        ]},
+        {"title": "Run-up", "items": [
+          {"k": "item", "t": "Parking brake", "v": "SET"},
+          {"k": "item", "t": "Engine instruments", "v": "GREEN"},
+          {"k": "item", "t": "Throttle", "v": "1800 RPM"},
+          {"k": "item", "t": "Magnetos", "v": "CHECK (drop within limits)"},
+          {"k": "item", "t": "Carburettor heat", "v": "CHECK"},
+          {"k": "item", "t": "Flight controls", "v": "FREE AND CORRECT", "imp": true},
+          {"k": "item", "t": "Trim", "v": "TAKEOFF"},
+          {"k": "item", "t": "Flaps", "v": "SET FOR TAKEOFF"}
+        ]},
+        {"title": "Before takeoff", "items": [
+          {"k": "item", "t": "Doors and windows", "v": "CLOSED, LOCKED"},
+          {"k": "item", "t": "Fuel selector", "v": "BOTH / FULLEST TANK"},
+          {"k": "item", "t": "Mixture", "v": "RICH (or set for altitude)"},
+          {"k": "item", "t": "Lights", "v": "LANDING, STROBES ON"},
+          {"k": "item", "t": "Transponder", "v": "ALT"},
+          {"k": "item", "t": "Takeoff briefing", "v": "COMPLETE", "imp": true}
+        ]},
+        {"title": "Climb and cruise", "items": [
+          {"k": "item", "t": "Flaps", "v": "UP"},
+          {"k": "item", "t": "Climb power", "v": "SET"},
+          {"k": "item", "t": "Engine instruments", "v": "MONITOR"},
+          {"k": "sub", "t": "At cruise altitude"},
+          {"k": "item", "t": "Power", "v": "CRUISE"},
+          {"k": "item", "t": "Mixture", "v": "LEAN"},
+          {"k": "item", "t": "Fuel", "v": "CHECK QUANTITY AND TANK"}
+        ]},
+        {"title": "Descent and approach", "items": [
+          {"k": "item", "t": "Weather / ATIS", "v": "RECEIVED"},
+          {"k": "item", "t": "Altimeter", "v": "SET"},
+          {"k": "item", "t": "Approach briefing", "v": "COMPLETE"},
+          {"k": "item", "t": "Mixture", "v": "ENRICH AS NEEDED"},
+          {"k": "item", "t": "Fuel selector", "v": "BOTH / FULLEST TANK"}
+        ]},
+        {"title": "Before landing", "items": [
+          {"k": "item", "t": "Landing light", "v": "ON"},
+          {"k": "item", "t": "Mixture", "v": "RICH"},
+          {"k": "item", "t": "Carburettor heat", "v": "AS REQUIRED"},
+          {"k": "item", "t": "Flaps", "v": "AS REQUIRED"},
+          {"k": "item", "t": "Belts", "v": "SECURE"}
+        ]},
+        {"title": "After landing and shutdown", "items": [
+          {"k": "item", "t": "Flaps", "v": "UP"},
+          {"k": "item", "t": "Transponder", "v": "STANDBY"},
+          {"k": "item", "t": "Landing and strobe lights", "v": "OFF"},
+          {"k": "sub", "t": "On parking"},
+          {"k": "item", "t": "Parking brake", "v": "SET"},
+          {"k": "item", "t": "Avionics master", "v": "OFF"},
+          {"k": "item", "t": "Mixture", "v": "IDLE CUT-OFF"},
+          {"k": "item", "t": "Magnetos", "v": "OFF"},
+          {"k": "item", "t": "Master switch", "v": "OFF"}
+        ]}
+      ]
+    },
+    {
+      "title": "Emergency procedures",
+      "sections": [
+        {"title": "Engine failure in flight", "items": [
+          {"k": "item", "t": "Airspeed", "v": "BEST GLIDE", "imp": true},
+          {"k": "item", "t": "Landing field", "v": "CHOOSE", "imp": true},
+          {"k": "item", "t": "Fuel selector", "v": "OTHER TANK / BOTH"},
+          {"k": "item", "t": "Mixture", "v": "RICH"},
+          {"k": "item", "t": "Carburettor heat", "v": "ON"},
+          {"k": "item", "t": "Magnetos", "v": "BOTH (try L / R)"},
+          {"k": "note", "t": "No restart: squawk 7700, MAYDAY, prepare for a forced landing."}
+        ]},
+        {"title": "Engine fire during start", "items": [
+          {"k": "item", "t": "Starter", "v": "KEEP CRANKING", "imp": true},
+          {"k": "item", "t": "Mixture", "v": "IDLE CUT-OFF"},
+          {"k": "item", "t": "Throttle", "v": "FULL OPEN"},
+          {"k": "item", "t": "Fuel selector", "v": "OFF"},
+          {"k": "item", "t": "Master switch", "v": "OFF"},
+          {"k": "item", "t": "Aircraft", "v": "EVACUATE"}
+        ]}
+      ]
+    }
+  ]
+}

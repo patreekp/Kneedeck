@@ -1,0 +1,635 @@
+{
+ "aircraft": "Generic single-engine turboprop (example)",
+ "note": "Example written for Kneedeck. Not taken from any aircraft manual: always use the checklist of your aircraft.",
+ "chapters": [
+  {
+   "title": "Limits (example)",
+   "info": true,
+   "sections": [
+    {
+     "title": "Typical figures",
+     "items": [
+      {
+       "k": "info",
+       "t": "ITT, start",
+       "v": "see your aircraft",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "info",
+       "t": "Torque, max",
+       "v": "see your aircraft",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "row",
+       "cells": [
+        "Final reserve",
+        "45 min"
+       ]
+      },
+      {
+       "k": "note",
+       "t": "Write the limits of your own aircraft here (Configuration → Content → Edit)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Normal procedures",
+   "sections": [
+    {
+     "title": "Before start",
+     "items": [
+      {
+       "k": "item",
+       "t": "Preflight inspection",
+       "v": "COMPLETE",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Parking brake",
+       "v": "SET",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Circuit breakers",
+       "v": "CHECK IN",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Fuel quantity",
+       "v": "CHECK",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Condition lever",
+       "v": "CUT-OFF",
+       "ind": 0,
+       "imp": true
+      },
+      {
+       "k": "item",
+       "t": "Power lever",
+       "v": "IDLE",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Propeller lever",
+       "v": "FEATHER / FULL AFT",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Battery",
+       "v": "ON",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Annunciators",
+       "v": "TEST",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Fuel pump / boost",
+       "v": "ON",
+       "ind": 0,
+       "imp": false
+      }
+     ]
+    },
+    {
+     "title": "Engine start",
+     "items": [
+      {
+       "k": "item",
+       "t": "Beacon",
+       "v": "ON",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Propeller area",
+       "v": "CLEAR",
+       "ind": 0,
+       "imp": true
+      },
+      {
+       "k": "item",
+       "t": "Ignition",
+       "v": "AUTO / ON",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Starter",
+       "v": "ENGAGE",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Ng",
+       "v": "ABOVE START VALUE",
+       "ind": 1,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Condition lever",
+       "v": "LOW IDLE",
+       "ind": 1,
+       "imp": true
+      },
+      {
+       "k": "item",
+       "t": "ITT",
+       "v": "MONITOR",
+       "ind": 1,
+       "imp": true
+      },
+      {
+       "k": "warn",
+       "t": "Abort the start if the ITT rises too fast or exceeds the start limit"
+      },
+      {
+       "k": "item",
+       "t": "Starter",
+       "v": "OFF AT STABLE IDLE",
+       "ind": 1,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Oil pressure",
+       "v": "IN THE GREEN",
+       "ind": 0,
+       "imp": true
+      },
+      {
+       "k": "item",
+       "t": "Generator",
+       "v": "ON",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Avionics",
+       "v": "ON",
+       "ind": 0,
+       "imp": false
+      }
+     ]
+    },
+    {
+     "title": "Before taxi",
+     "items": [
+      {
+       "k": "item",
+       "t": "ATIS / weather",
+       "v": "RECEIVED",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Altimeter",
+       "v": "SET",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Flight plan / FMS",
+       "v": "LOADED, CHECKED",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Pressurisation",
+       "v": "SET",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Flaps",
+       "v": "TAKEOFF",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Trims",
+       "v": "SET FOR TAKEOFF",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Taxi light",
+       "v": "ON",
+       "ind": 0,
+       "imp": false
+      }
+     ]
+    },
+    {
+     "title": "Before takeoff",
+     "items": [
+      {
+       "k": "item",
+       "t": "Flight controls",
+       "v": "FREE AND CORRECT",
+       "ind": 0,
+       "imp": true
+      },
+      {
+       "k": "item",
+       "t": "Engine instruments",
+       "v": "IN THE GREEN",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Propeller lever",
+       "v": "FULL FORWARD",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Condition lever",
+       "v": "HIGH IDLE / FLIGHT",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Ice protection",
+       "v": "AS REQUIRED",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Autopilot",
+       "v": "OFF, TRIM CHECKED",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Transponder",
+       "v": "ALT",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Lights",
+       "v": "ON",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Takeoff briefing",
+       "v": "COMPLETE",
+       "ind": 0,
+       "imp": false
+      }
+     ]
+    },
+    {
+     "title": "Takeoff and climb",
+     "items": [
+      {
+       "k": "item",
+       "t": "Power",
+       "v": "SET, WITHIN LIMITS",
+       "ind": 0,
+       "imp": true
+      },
+      {
+       "k": "item",
+       "t": "Rotate",
+       "v": "AT VR",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Gear",
+       "v": "UP, POSITIVE RATE",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Flaps",
+       "v": "UP",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Climb power",
+       "v": "SET",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Pressurisation",
+       "v": "CHECK",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Fuel pump",
+       "v": "AS REQUIRED",
+       "ind": 0,
+       "imp": false
+      }
+     ]
+    },
+    {
+     "title": "Cruise",
+     "items": [
+      {
+       "k": "item",
+       "t": "Cruise power",
+       "v": "SET",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Engine instruments",
+       "v": "MONITOR",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Fuel balance",
+       "v": "CHECK",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Ice protection",
+       "v": "AS REQUIRED",
+       "ind": 0,
+       "imp": false
+      }
+     ]
+    },
+    {
+     "title": "Descent and approach",
+     "items": [
+      {
+       "k": "item",
+       "t": "ATIS / weather",
+       "v": "RECEIVED",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Approach briefing",
+       "v": "COMPLETE",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Altimeter",
+       "v": "SET",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Pressurisation",
+       "v": "SET FOR LANDING",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Fuel pump",
+       "v": "ON",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Gear",
+       "v": "DOWN, 3 GREEN",
+       "ind": 0,
+       "imp": true
+      },
+      {
+       "k": "item",
+       "t": "Flaps",
+       "v": "AS REQUIRED",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Propeller lever",
+       "v": "FULL FORWARD",
+       "ind": 0,
+       "imp": false
+      }
+     ]
+    },
+    {
+     "title": "After landing and shutdown",
+     "items": [
+      {
+       "k": "item",
+       "t": "Flaps",
+       "v": "UP",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Transponder",
+       "v": "STANDBY",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Lights",
+       "v": "AS REQUIRED",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Avionics",
+       "v": "OFF",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Power lever",
+       "v": "IDLE",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Condition lever",
+       "v": "CUT-OFF",
+       "ind": 0,
+       "imp": true
+      },
+      {
+       "k": "item",
+       "t": "Propeller lever",
+       "v": "FEATHER",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Generator / battery",
+       "v": "OFF",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Parking brake",
+       "v": "SET",
+       "ind": 0,
+       "imp": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Emergency procedures",
+   "sections": [
+    {
+     "title": "Engine failure in flight",
+     "items": [
+      {
+       "k": "item",
+       "t": "Airspeed",
+       "v": "BEST GLIDE",
+       "ind": 0,
+       "imp": true
+      },
+      {
+       "k": "item",
+       "t": "Power lever",
+       "v": "IDLE",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Propeller lever",
+       "v": "FEATHER",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Condition lever",
+       "v": "CUT-OFF",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Landing site",
+       "v": "CHOOSE",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "note",
+       "t": "Try an airstart only with enough height, as your manual says."
+      }
+     ]
+    },
+    {
+     "title": "Engine fire",
+     "items": [
+      {
+       "k": "item",
+       "t": "Power lever",
+       "v": "IDLE",
+       "ind": 0,
+       "imp": true
+      },
+      {
+       "k": "item",
+       "t": "Condition lever",
+       "v": "CUT-OFF",
+       "ind": 0,
+       "imp": true
+      },
+      {
+       "k": "item",
+       "t": "Fuel shut-off",
+       "v": "CLOSED",
+       "ind": 0,
+       "imp": true
+      },
+      {
+       "k": "item",
+       "t": "Fuel pump",
+       "v": "OFF",
+       "ind": 0,
+       "imp": false
+      },
+      {
+       "k": "item",
+       "t": "Land",
+       "v": "AS SOON AS POSSIBLE",
+       "ind": 0,
+       "imp": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

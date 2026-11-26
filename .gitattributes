@@ -1,0 +1,10 @@
+# Normalise line endings in the repository (LF); checkouts follow the platform.
+* text=auto
+*.sh text eol=lf
+
+# Binary files
+*.png binary
+*.ico binary
+*.pdf binary
+*.kmz binary
+*.xlsx binary

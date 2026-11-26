@@ -1,0 +1,22 @@
+# Example for running Kneedeck on a Linux home server.
+# Put the repository in ./src next to this file, then:  docker compose up -d --build
+services:
+  kneedeck:
+    build:
+      context: ./src
+      dockerfile: packaging/Dockerfile
+    image: kneedeck:local
+    container_name: kneedeck
+    restart: unless-stopped
+    network_mode: host          # HTTP on 7520 + LAN discovery for the app (UDP 47520); without it use
+                                # "ports: [7520:7520]" and type the server address in the app by hand
+    user: "1000:1000"
+    environment:
+      TZ: Europe/Rome
+      # secrets can go here or in ./data/.env (see .env.example)
+    volumes:
+      - ./data:/data                                   # settings, cache, state
+      # optional, read-only folders from the sim PC (shared folder or synced copy):
+      # - /path/to/flightplans:/sources/flightplans:ro
+      # optional, writable: Tour files for Google Earth (set Modules > Tour > Export folder to /export)
+      # - /path/to/tour-export:/export

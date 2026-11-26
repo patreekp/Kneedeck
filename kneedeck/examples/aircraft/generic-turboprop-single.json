@@ -1,0 +1,16 @@
+{
+ "name": "Generic single-engine turboprop (example)",
+ "match": "",
+ "reg": "",
+ "callsign": "",
+ "checklist": "generic-turboprop-single",
+ "tas": 280,
+ "ff": 60,
+ "fuel_unit": "gal",
+ "fuel_type": "jet-a",
+ "capacity": 290,
+ "taxi": 5,
+ "reserve_min": 45,
+ "min_rwy": 3000,
+ "notes": "Round numbers for a 6-seat pressurised turboprop, written for Kneedeck: use the figures of your aircraft."
+}

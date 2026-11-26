@@ -1,0 +1,16 @@
+{
+ "name": "Generic single-engine piston (example)",
+ "match": "",
+ "reg": "",
+ "callsign": "",
+ "checklist": "generic-piston-single",
+ "tas": 110,
+ "ff": 8.5,
+ "fuel_unit": "gal",
+ "fuel_type": "avgas",
+ "capacity": 53,
+ "taxi": 1.5,
+ "reserve_min": 45,
+ "min_rwy": 1800,
+ "notes": "Round numbers for a 4-seat trainer, written for Kneedeck: use the figures of your aircraft."
+}

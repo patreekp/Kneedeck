@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# User data and secrets: never in the repo
+/data/
+/demo-data/
+.env
+.env.*
+!.env.example
+
+# Android signing material and build output
+*.keystore
+*.jks
+android/build/
+*.apk
+*.idsig
+
+# OS / editors
+.DS_Store
+._*
+Thumbs.db
+.vscode/
+.idea/
+packaging/kneedeck_exe.py

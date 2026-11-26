@@ -1,0 +1,85 @@
+#hdr{position:sticky;top:0;z-index:5;display:flex;align-items:center;height:52px;padding:0 16px;
+  background:var(--panel);border-bottom:1px solid var(--line)}
+#hdr .back{display:flex;align-items:center;justify-content:center;width:44px;height:40px;margin-right:10px;border-radius:8px;
+  border:1px solid var(--line);background:var(--panel2);color:var(--fg);font-size:22px;text-decoration:none}
+#hdr .brand{font-weight:700;font-size:18px;color:var(--fg);margin-right:12px}
+#wrap{display:flex;max-width:1100px;margin:0 auto}
+#side{width:210px;flex:none;padding:16px 8px;position:sticky;top:52px;align-self:flex-start}
+#side a{display:block;padding:9px 12px;border-radius:8px;color:var(--mut)}
+#side a.on{background:var(--panel2);color:var(--fg)}
+#main{flex:1;min-width:0;padding:16px}
+section{margin-bottom:28px}
+section > h2{font-size:20px;margin:0 0 4px}
+section > p.lead{margin:0 0 12px;color:var(--mut)}
+
+.form-row{display:flex;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.form-row:first-child{border-top:0}
+.form-row label{flex:0 0 40%;padding-right:12px}
+.form-row .ctl{flex:1;min-width:0}
+.form-row .help{display:block;font-size:13px;color:var(--mut)}
+
+.prov-head{display:flex;align-items:center}
+.prov-head .name{font-weight:600;margin-left:12px}
+.prov-head .ord{margin-left:auto;white-space:nowrap}
+.prov-head .ord .btn{margin-left:4px}
+.prov-body{margin-top:8px}
+.prov .desc{color:var(--mut);font-size:14px;margin:6px 0 0}
+.prov .caps{margin-top:6px}
+.prov .caps .badge{margin:0 4px 4px 0}
+.prov.off .prov-body{display:none}
+.prov-actions{margin-top:8px}
+.prov-actions .badge{margin-left:6px;vertical-align:middle}
+.actions{text-align:right;margin-top:6px}
+
+.mod{display:flex;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.mod:first-child{border-top:0}
+.mod .txt{flex:1;margin-left:12px}
+.mod .txt small{display:block;color:var(--mut)}
+
+.empty{color:var(--mut);font-style:italic}
+
+@media (max-width:760px){
+  #side{display:none}
+  .form-row{display:block}
+  .form-row label{display:block;margin-bottom:4px}
+}
+.form-row .ctl.mono{word-break:break-all;font-size:14px}
+.addr{display:flex;align-items:center;margin-bottom:12px}
+.addr .qr{width:132px;height:132px;margin-right:16px;border-radius:6px;background:#fff;flex:none}
+.mod-opts{margin:0 0 10px 58px;padding:8px 12px;border-left:2px solid var(--line)}
+textarea{width:100%;padding:6px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);box-sizing:border-box}
+
+/* checklist editor (P7a): full-screen overlay; no flex gap (old WebViews) */
+#cked{position:fixed;top:0;right:0;bottom:0;left:0;z-index:8;background:var(--bg);display:flex;flex-direction:column}
+.cked-bar{display:flex;align-items:center;height:56px;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
+.cked-bar > *{margin-right:8px}
+.cked-bar .ttl{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+.cked-main{flex:1;display:flex;min-height:0}
+.cked-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.cked-pdf{flex:0 0 42%;border:0;border-left:1px solid var(--line);background:#525659}
+.cked-bar .btn.on{border-color:var(--acc);color:var(--acc)}
+.card.draft{border-color:var(--warn);color:var(--warn);font-size:14px}
+.cked-in{max-width:1100px;margin:0 auto;padding:14px 14px 80px}
+.ed-head,.ed-it{display:flex;align-items:center}
+.ed-head > *,.ed-it > *{margin-right:6px}
+.ed-head .grow,.ed-it .grow{flex:1;min-width:60px}
+.ed-head input.big{font-weight:700;font-size:17px}
+.ed-ch > .ed-head{margin-bottom:8px}
+.ed-sec{border-top:1px solid var(--line);padding:6px 0}
+.ed-sec .cnt{font-size:12px;white-space:nowrap}
+.ed-items{margin:4px 0 6px 40px}
+.ed-it{padding:3px 0}
+.ed-it.ind{padding-left:28px}
+.ed-it select{width:118px;flex:none}
+.ed-it .val{width:30%;min-width:80px}
+.ed-it.k-sub input,.ed-it.k-sub select{font-weight:700}
+.ed-it.k-note input{font-style:italic}
+.ed-it.k-warn input{color:var(--bad)}
+.ed-ord{white-space:nowrap}
+.ed-ord .btn{margin-left:2px}
+.chk{white-space:nowrap;font-size:14px;cursor:pointer}
+@media (max-width:760px){.ed-items{margin-left:0}.ed-it{flex-wrap:wrap}.ed-it .grow{min-width:55%}}
+.cked-main.split .ed-items{margin-left:0}
+.cked-main.split .ed-it select{width:96px}
+.cked-main.split .ed-it .val{width:24%}
+.cked-main.split .ed-ord .btn{padding:0 7px}
