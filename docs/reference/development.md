@@ -65,7 +65,10 @@ Icons: `python packaging/make_icon.py`.
 `.github/workflows/release.yml` runs when a tag `v*` is pushed. It checks that the tag matches the version in
 `pyproject.toml`, `kneedeck/__init__.py` and `android/AndroidManifest.xml` (`versionName`), runs the tests, then
 builds the Windows zip, the signed APK and the Docker image (`ghcr.io/<owner>/kneedeck`, amd64 + arm64, tags
-`<version>` and `latest`), and creates the GitHub release with the files. Versions `0.x` are marked as pre-releases.
+`<version>` and `latest`), and creates the GitHub release with the files.
+
+A tag with a suffix (`v0.1.0-beta`, `v0.2.0-rc1`) makes a pre-release: the code keeps the plain version (`0.1.0`),
+and neither the `latest` image nor the "Latest" release moves to it.
 
 A new version:
 
