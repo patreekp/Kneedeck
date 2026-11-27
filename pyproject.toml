@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kneedeck"
-version = "0.0.1"
+version = "0.0.2"
 description = "Tablet companion for flight simulators: flight plan, charts, checklists and tools on any tablet, old ones included."
 readme = "README.md"
 license = { text = "GPL-3.0-or-later" }
