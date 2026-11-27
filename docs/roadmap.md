@@ -24,6 +24,8 @@ Status: early access (0.0.x), no public release yet.
 - Tools: runway wind, radial / DME, wind triangle, timers, whiteboard, descent, converter, fuel, density altitude,
   holding entry, calculator.
 - Checklists with ticks per section; kneeboard (ATC log) per flight, shared between tablets.
+- Vertical profile on the Flight page and on the map: terrain (GLOBE files or Open-Meteo), planned altitude with top
+  of climb / descent from the aircraft profile, airspaces crossed, safe level per leg, the live aircraft.
 
 **Flights, tours, logbook**
 - Flights view: Planning (next flight, plans flown or not), Tour, Logbook (Little Navmap + Kneedeck, merged), all

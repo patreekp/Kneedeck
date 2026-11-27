@@ -351,6 +351,46 @@ class LittleNavmap(NavdataProvider):
             out["capped"] = True
         return out
 
+    PROFILE_TYPES = ("CA", "CB", "CC", "CD", "DA", "P", "R", "M", "AL", "W", "TR")   # class E-G and ATC sectors: too wide
+
+    def route_airspaces(self, samples) -> list[dict] | None:
+        if len(samples) < 2:
+            return []
+        con = self._con()
+        if con is None:
+            return None
+        lats, lons = [s[0] for s in samples], [s[1] for s in samples]
+        try:
+            rows = con.execute(f"""select type, name, min_altitude_type, min_altitude, max_altitude_type, max_altitude,
+                                          geometry, min_lonx, min_laty, max_lonx, max_laty
+                                   from boundary where type in ({','.join('?' * len(self.PROFILE_TYPES))})
+                                   and max_lonx >= ? and min_lonx <= ? and max_laty >= ? and min_laty <= ?""",
+                               (*self.PROFILE_TYPES, min(lons), max(lons), min(lats), max(lats))).fetchall()
+        finally:
+            con.close()
+        out = []
+        for r in rows:
+            inside = [r[7] <= lon <= r[9] and r[8] <= lat <= r[10] for lat, lon, _ in samples]
+            if not any(inside):
+                continue
+            try:
+                poly = _polygon(r[6])
+            except struct.error:
+                continue
+            inside = [ok and point_in_polygon(s[1], s[0], poly) for ok, s in zip(inside, samples, strict=True)]
+            lo, hi = r[3] or 0, r[5] if r[5] is not None else 100000
+            start = None
+            for i, ok in enumerate([*inside, False]):
+                if ok and start is None:
+                    start = i
+                elif not ok and start is not None:
+                    out.append({"name": r[1] or "", "kind": ASP_TYPES.get(r[0], r[0]), "type": r[0],
+                                "group": ASP_GROUP[r[0]], "lo": _alt(r[3], r[2]), "hi": _alt(r[5], r[4]),
+                                "lo_ft": round(lo), "hi_ft": round(min(hi, 100000)), "agl": r[2] == "AGL",
+                                "d0": round(samples[start][2], 1), "d1": round(samples[i - 1][2], 1)})
+                    start = None
+        return sorted(out, key=lambda a: (a["d0"], a["lo_ft"]))
+
     def route_atc(self, points, cruise_ft) -> list[dict] | None:
         if len(points) < 2:
             return []

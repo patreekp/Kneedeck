@@ -53,6 +53,31 @@ def active_plan(request: Request) -> dict:
     return full
 
 
+@router.get("/profile")
+def profile(request: Request, tas: int = 0, climb_fpm: int = 0, climb_kt: int = 0, descent_fpm: int = 0,
+            descent_kt: int = 0) -> dict:
+    """Vertical profile of the active plan: terrain, planned altitude, waypoints, airspaces (DESIGN.md §10).
+    Climb and descent come from the aircraft profile the tablet uses (query parameters, 0 = unknown)."""
+    from .core import profile as prof
+    from .core.plan import plan_legs
+    from .providers.plans.service import flight_key
+    st = request.app.state
+    _, pid, plan = _plans(request).active()
+    if plan is None:
+        raise HTTPException(404, "no active plan")
+    legs, _ = plan_legs(plan, lambda lat, lon: None)
+    elev = {}
+    for k in ("dep", "arr"):
+        a = st.navdata.airport(plan[k])
+        elev[k] = a.get("elev") if a else None
+    margin = st.settings.general.get("terrain_margin") or 0
+    perf = {"tas": tas, "climb_fpm": climb_fpm, "climb_kt": climb_kt, "descent_fpm": descent_fpm, "descent_kt": descent_kt}
+    corridor = st.settings.general.get("safe_corridor")
+    out = prof.build(plan, legs, elev["dep"], elev["arr"], margin, st.terrain.elevations, perf,
+                     st.navdata.route_airspaces, 5 if corridor is None else max(0, min(20, corridor)))
+    return dict(out, key=flight_key(pid, plan))
+
+
 class ActiveChoice(BaseModel):
     id: str | None = None     # None = follow the newest plan automatically
 

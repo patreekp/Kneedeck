@@ -43,3 +43,8 @@ class NavdataProvider(Provider):
     def route_atc(self, points: list[tuple[float, float]], cruise_ft: float | None) -> list[dict] | None:
         """ATC sectors crossed by a route, in order: [{name, freq, fir, country, nm}]."""
         return None
+
+    def route_airspaces(self, samples: list[tuple[float, float, float]]) -> list[dict] | None:
+        """Controlled (class A-D) and special use airspaces crossed by a route sampled as (lat, lon, distance NM),
+        for the vertical profile: [{name, kind, group, lo, hi, lo_ft, hi_ft, d0, d1}], one entry per crossing."""
+        return None

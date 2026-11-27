@@ -17,6 +17,7 @@ itself: **`/api/docs`** (interactive) and **`/openapi.json`**.
 |---|---|---|
 | GET | `/api/client` | settings the tablet needs (language, units, modules) |
 | GET | `/api/plan` | the active plan with its airports, charts and ATC sectors |
+| GET | `/api/profile?tas=&climb_fpm=&climb_kt=&descent_fpm=&descent_kt=` | vertical profile of the active plan with the aircraft's climb and descent: samples `[distance, terrain, planned]` and their positions, waypoints, highest terrain per leg, top of climb / descent, safe level per leg, airspaces crossed, low parts |
 | PUT | `/api/plan/active` | `{"id": plan id \| null}` (null = automatic) |
 | GET | `/api/plans`, `/api/plans/{id}` | plans of every source; one plan |
 | POST | `/api/plans/upload`, `/api/plans/manual` | add a plan (file / written) |

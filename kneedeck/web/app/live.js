@@ -27,6 +27,7 @@ function liveSet(st) {
   }
   liveBar();
   liveMap();
+  profLive();
 }
 function liveJump(a, b) { return Math.abs(a.lat - b.lat) > 1 || Math.abs(a.lon - b.lon) > 1; }   // ~60 nm between two updates
 

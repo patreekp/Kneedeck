@@ -32,6 +32,8 @@ GENERAL_FIELDS = [
     Field("unit_distance", "select", "cfg.units.distance", "nm", options=(("nm", "NM"), ("km", "km"))),
     Field("unit_speed", "select", "cfg.units.speed", "kt", options=(("kt", "kt"), ("kmh", "km/h"))),
     Field("unit_temperature", "select", "cfg.units.temperature", "c", options=(("c", "°C"), ("f", "°F"))),
+    Field("terrain_margin", "int", "cfg.general.terrain_margin", 1000, help="cfg.general.terrain_margin.help"),
+    Field("safe_corridor", "int", "cfg.general.safe_corridor", 5, help="cfg.general.safe_corridor.help"),
 ]
 
 

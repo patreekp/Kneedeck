@@ -359,3 +359,36 @@ html.light{--bg:#f3f5f8;--panel:#ffffff;--panel2:#eef1f5;--line:#d5dbe3;--line2:
 .mlegend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;font-size:12px;margin-top:8px}
 .mlegend span{display:flex;align-items:center;gap:6px;min-width:0}
 .mlegend i{display:inline-block;width:18px;text-align:center;font-style:normal}
+
+/* vertical profile (profile.js) */
+.prof .profbox{min-height:120px}
+.profsvg{display:block;max-width:100%;cursor:crosshair}
+.profsvg .pg{stroke:var(--line);stroke-width:1}
+.profsvg .pw{stroke:var(--line2);stroke-width:1;stroke-dasharray:3 3}
+.profsvg .pt{fill:var(--mut);font-size:11px}
+.profsvg .pn{fill:var(--acc);font-size:11px;font-weight:600;font-family:"Roboto Mono",Consolas,monospace}
+.profsvg .pm{fill:var(--mut)}
+.profsvg .pa{font-size:10px;fill-opacity:.9}
+.profsvg .plt{fill:none;stroke:#ffd166;stroke-width:2;stroke-opacity:.85}
+.profsvg .pld{stroke:#ffd166;stroke-width:1;stroke-dasharray:2 3}
+.profsvg .pla{fill:#ffd166;stroke:#000;stroke-width:1}
+html.light .profsvg .plt,html.light .profsvg .pld{stroke:#d63384}
+html.light .profsvg .pla{fill:#d63384}
+.proflive{font-size:13px;margin-top:4px}
+.proflive[hidden]{display:none}
+.profsvg .ps{stroke:#e3b341;stroke-width:1.6;stroke-dasharray:6 4}
+.psafe{color:#e3b341;font-weight:700;letter-spacing:-1px}
+.profsvg .pk{fill:#ff2bd6;font-size:10px;font-weight:700}
+.prof .profasp,.mprof .profasp{margin-top:2px}
+.profsvg .pc{stroke:var(--fg);stroke-width:1}
+.prof .profinfo{font-size:13px;margin-top:6px;min-height:18px}
+.mprofbtn{position:absolute;right:12px;bottom:24px;z-index:1000}
+.mprofbtn.on{border-color:var(--acc)}
+.mprof{position:absolute;left:10px;right:10px;bottom:10px;z-index:1000;background:var(--panel);border:1px solid var(--line2);
+  border-radius:12px;padding:8px 10px 6px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.mprof[hidden]{display:none}
+.mprof .profbox{min-height:150px}
+.mprof .profinfo{margin-top:2px}
+#view.profopen .mprofbtn,#view.profopen .mfollow{bottom:calc(var(--mprofh, 200px) + 36px)}
+#view.profopen .leaflet-bottom{bottom:calc(var(--mprofh, 200px) + 8px)}
+#view.profopen .mp-body{max-height:calc(100vh - 210px - var(--mprofh, 200px))}

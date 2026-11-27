@@ -32,15 +32,16 @@ function atcCard(list) {
       : `<div class="empty">${esc(t('No ATC sector with a frequency on this route (needs a data source with airspaces, e.g. Little Navmap).'))}</div>`}</div>`;
 }
 function planCard(p) {
-  const rows = p.wpts.map(w => `<tr>
+  const rows = p.wpts.map((w, i) => `<tr>
       <td class="mono" style="color:var(--acc);font-weight:600">${esc(w.id)}</td>
       <td>${esc(w.comment || w.name)}<div class="n">${esc((w.type || '').toLowerCase())}</div></td>
       <td class="mono" style="text-align:right">${w.crs ? w.crs + '°' : ''}</td>
       <td class="mono" style="text-align:right">${w.dist ? U.dist(w.dist) : ''}</td>
       <td class="mono" style="text-align:right">${w.total ? U.dist(w.total) : ''}</td>
-      <td class="mono" style="text-align:right">${w.alt ? U.alt(w.alt) : ''}</td></tr>`).join('');
+      <td class="mono" style="text-align:right">${w.alt ? U.alt(w.alt) : ''}</td>
+      <td class="mono safe" style="text-align:right" data-safe="${i}"></td></tr>`).join('');
   return `<div class="card"><h3>${esc(t('Flight plan'))} · ${esc(p.type || '—')} · ${U.dist(p.nm)}</h3>
-    <table class="ftable plan"><tr class="n"><td>WPT</td><td></td><td style="text-align:right">MC</td><td style="text-align:right">${esc(t('Leg'))}</td><td style="text-align:right">${esc(t('Total'))}</td><td style="text-align:right">${esc(t('Alt'))}</td></tr>${rows}</table>
+    <table class="ftable plan"><tr class="n"><td>WPT</td><td></td><td style="text-align:right">MC</td><td style="text-align:right">${esc(t('Leg'))}</td><td style="text-align:right">${esc(t('Total'))}</td><td style="text-align:right">${esc(t('Alt'))}</td><td style="text-align:right" title="${esc(t('Safe level: highest terrain within the corridor of the leg plus the terrain margin'))}">${esc(t('Safe'))}</td></tr>${rows}</table>
     ${p.aircraft ? `<div class="mut" style="font-size:13px;margin-top:8px">${esc(t('Aircraft'))}: ${esc(p.aircraft)}</div>` : ''}</div>`;
 }
 function noPlan() {
@@ -71,6 +72,7 @@ function viewFlight() {
       <a class="chip ${S.data.mode === 'auto' ? 'acc' : ''}" href="#/flights/planning" style="font-size:14px;align-self:center">${esc(S.data.mode === 'auto' ? t('Newest plan (auto)') : t('Chosen plan'))}</a>
     </div>
   </div>
+  ${profCard()}
   <div class="grid g2">${aptMini('dep', A.dep)}${aptMini('arr', A.arr)}${alts.map(r => aptMini(r, A[r])).join('')}</div>
   <div class="grid g2">
     <div>${planCard(p)}${atcCard(S.data.atc || [])}</div>

@@ -62,12 +62,14 @@ Kinds (`k`): `item` (ticked; `ind` 0/1 indented, `imp` bold), `info` (not ticked
 ```json
 {"name": "TBM 850", "match": "TBM 850, TBM850", "reg": "", "callsign": "", "checklist": "tbm850",
  "tas": 300, "ff": 60.0, "fuel_unit": "gal", "fuel_type": "jet-a", "capacity": 282.0, "taxi": 2.0,
- "reserve_min": 45, "min_rwy": 3000, "notes": ""}
+ "reserve_min": 45, "min_rwy": 3000, "climb_fpm": 1500, "climb_kt": 160, "descent_fpm": 1500,
+ "descent_kt": 230, "notes": ""}
 ```
 
 `fuel_unit`: `gal`, `L`, `lb`, `kg`. `fuel_type`: `avgas`, `jet-a`, `mogas`, `other`. `match`: comma-separated
 keywords looked for (case-insensitive) in the simulator's aircraft title and the plan's aircraft. `min_rwy` in feet,
-0 = no check.
+0 = no check. `climb_fpm`, `climb_kt`, `descent_fpm`, `descent_kt`: climb and descent for the vertical profile (ground
+speed in kt), 0 = unknown.
 
 ## Package
 

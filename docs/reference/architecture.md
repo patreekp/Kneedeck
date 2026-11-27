@@ -28,6 +28,7 @@ With everything on one PC, the server does the agent's job itself (reads Little 
   | charts | PDF folders, amdbgen |
   | weather | aviationweather.gov |
   | tiles | OpenStreetMap, CARTO |
+  | terrain | GLOBE tiles (NOAA), Open-Meteo elevation |
 
 - **Modules** (`kneedeck/modules/`): features that can be switched off; when off, their pages, API and background
   jobs do not exist. Live (hub, replay), Logbook (recorder, history), Tour (tours, imports, exports), Checklists

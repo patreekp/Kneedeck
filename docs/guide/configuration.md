@@ -7,9 +7,9 @@ Android app, or `http://<server>:7520/config`). Changes apply to every tablet.
 
 | Section | What you set |
 |---|---|
-| **General** | Language (English, Italiano), theme (dark / light), units: weight, fuel, pressure, altitude, distance, speed, temperature. |
+| **General** | Language (English, Italiano), theme (dark / light), units: weight, fuel, pressure, altitude, distance, speed, temperature; the vertical profile's terrain margin and safe level corridor. |
 | **Connect a tablet** | The server's addresses with a QR code each, and the data folder. |
-| **Data sources** | Navdata (Little Navmap, OurAirports), flight plans (folders, uploaded / written), charts (folders, amdbgen), weather, map backgrounds. Switch each on or off, order them with the arrows (the first that has the data answers), their settings, their health, actions such as *Download*. |
+| **Data sources** | Navdata (Little Navmap, OurAirports), flight plans (folders, uploaded / written), charts (folders, amdbgen), weather, map backgrounds, terrain (GLOBE files, Open-Meteo). Switch each on or off, order them with the arrows (the first that has the data answers), their settings, their health, actions such as *Download*. |
 | **Sync** | Files received from the simulator PC, the agent's last contact, *Sync now*, manual upload, the three ways explained (agent, shared folder, upload). |
 | **Modules** | Switches for Live, Logbook, Tour, Checklists, Kneeboard and their settings: Live replay; Tour export folder and *Progress from* (Little Navmap, Kneedeck or both). |
 | **Content** | Checklists (editor, import from PDF), aircraft profiles, packages: see [Checklists and aircraft](checklists-and-aircraft.md). |

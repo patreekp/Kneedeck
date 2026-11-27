@@ -6,7 +6,8 @@ What it makes, with public data only (no personal data):
 - airports, runways, frequencies and navaids from OurAirports (public domain; downloaded, ~15 MB);
 - a made-up tour "Mediterranean Hop", ten legs around Italy, France and the islands;
 - the first five legs flown and recorded by Kneedeck (tracks along a great circle, a climb and a descent);
-- a direct plan for the next leg; the example checklists and aircraft profiles (shipped with Kneedeck).
+- a plan for the next leg, over the mountains of Sardinia (for the vertical profile); the example checklists and
+  aircraft profiles (shipped with Kneedeck).
 """
 
 from __future__ import annotations
@@ -108,6 +109,10 @@ def main(folder: str) -> None:
                                           "data": __import__("base64").b64encode(TOUR.encode()).decode()}]})
     # next leg as the active plan, and a profile that matches the demo aircraft
     c.post("/api/tour/fly/6")
+    # ... written again with a route over the mountains and a cruise, for the vertical profile (TOC / TOD, safe level)
+    c.delete("/api/plans/" + c.get("/api/plan").json()["id"])
+    c.post("/api/plans/manual", json={"dep": "LIEO", "arr": "LIEE", "route": "PED", "cruise": 6500, "type": "VFR",
+                                      "alternates": ["LIEA"]})
     c.post("/api/aircraft", json={"name": "Demo turboprop", "copy_of": "generic-turboprop-single"})
     prof = next(p for p in c.get("/api/aircraft").json()["profiles"] if p["id"] == "demo-turboprop")
     c.put("/api/aircraft/demo-turboprop", json={**{k: prof[k] for k in prof if k not in ("id", "example")},

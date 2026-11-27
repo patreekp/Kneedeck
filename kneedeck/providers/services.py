@@ -227,3 +227,43 @@ class Tiles:
                 _write_atomic(f, data)
                 return data
         return None
+
+
+# --------------------------------------------------------------------------------------- terrain
+class Terrain:
+    """Ground elevation along a route, from the terrain providers in priority order (each fills the points the
+    previous ones could not answer). Results are kept in <data>/cache/terrain, one file per route, so a route
+    sampled online works offline afterwards."""
+
+    def __init__(self, settings: Settings, providers: ProviderManager):
+        self.settings, self.pm = settings, providers
+
+    def _cache(self, pts: list[tuple[float, float]]) -> Path:
+        import hashlib
+        h = hashlib.sha1(json.dumps([(round(a, 5), round(b, 5)) for a, b in pts]).encode()).hexdigest()[:16]
+        return self.settings.data_dir / "cache" / "terrain" / f"{h}.json"
+
+    def elevations(self, pts: list[tuple[float, float]]) -> list[float | None]:
+        provs = self.pm.active("terrain")
+        f = self._cache(pts)
+        try:
+            cached = json.loads(f.read_text(encoding="utf-8"))
+            if len(cached) == len(pts) and all(v is not None for v in cached):
+                return cached
+        except (OSError, ValueError):
+            cached = None
+        out: list[float | None] = list(cached) if cached and len(cached) == len(pts) else [None] * len(pts)
+        for p in provs:
+            miss = [i for i, v in enumerate(out) if v is None]
+            if not miss:
+                break
+            try:
+                got = p.elevations([pts[i] for i in miss]) or []
+            except Exception:
+                log.exception("terrain %s failed", p.id)
+                continue
+            for i, v in zip(miss, got, strict=False):
+                out[i] = v
+        if any(v is not None for v in out) and out != cached:
+            _write_atomic(f, json.dumps(out).encode("utf-8"))
+        return out

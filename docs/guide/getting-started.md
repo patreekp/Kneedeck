@@ -49,11 +49,13 @@ Open `/config` → *Data sources*:
   **amdbgen**, which makes airport diagrams and approach charts from the simulator's data on the simulator PC.
 - **Weather**: real METAR / TAF from aviationweather.gov, downloaded only when you press *Refresh*.
 - **Map backgrounds**: OpenStreetMap, and CARTO (dark / light, free key).
+- **Terrain** (vertical profile): the GLOBE files, found by themselves if Little Navmap uses them, otherwise *Download*
+  (about 300 MB); without them, the Open-Meteo service, once per route.
 
 ## 4. First flight
 
 1. Save a flight plan in Little Navmap (or MSFS). In automatic mode the tablet follows the newest plan saved.
-2. The **Flight** page shows departure, arrival, alternates, the route and the airport charts.
+2. The **Flight** page shows departure, arrival, alternates, the vertical profile, the route and the airport charts.
 3. Before taxi, open **Kneeboard** (frequencies are already there) and **Checklists**.
 4. In the air, the **Map** shows your aircraft (with the Live module on) and the route.
 

@@ -59,6 +59,13 @@ They are many and would cover the map. From zoom 8 Kneedeck shows only those **w
 route** or **15 nm of its airports** (departure, arrival, alternates); from zoom 11 all of them, with their names.
 Without an active plan they appear from zoom 11.
 
+## Vertical profile
+
+**⛰ Profile** (bottom right, with an active plan) opens the vertical profile of the plan in a drawer at the bottom of
+the map: the same drawing as on the Flight page. Tap the profile and the point is marked on the route; tap the magenta
+line and the profile shows that point (the drawer opens if it is closed). The drawer stays open the next time. With the
+Live module the aircraft is on the profile too, with its height above the ground and the terrain ahead.
+
 ## Live aircraft
 
 With the **Live** module on and the simulator connected (directly or through the agent), your aircraft is drawn with

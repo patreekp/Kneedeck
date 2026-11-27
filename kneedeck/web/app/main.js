@@ -57,6 +57,7 @@ async function render() {
     scrollSave();
     el.classList.toggle('full', v === 'checklists');
     el.classList.toggle('mapv', v === 'map');
+    el.classList.toggle('profopen', v === 'map' && !!S.map.prof && !!plan() && !M.show);
     el.dataset.k = h.slice(1).join('/') ? v + '/' + h.slice(1).join('/') : v;
     el.innerHTML = html;
     if (v === 'map') await mapInit();
@@ -65,6 +66,7 @@ async function render() {
     if (v === 'checklists') ckRefresh();
     scrollRestore();
     if (v === 'flights') flightsAfter();
+    if (v === 'flight' && plan()) profAfter();
   } catch (e) {
     el.innerHTML = `<div class="warnbox">${esc(t('Error'))}: ${esc(e.message)}</div>`;
   }

@@ -58,6 +58,7 @@ function mapLegend() {
 function viewMap() {
   return `<div id="map" class="${S.map.theme}"></div><div id="mpanel" class="mpanel">${mapPanel()}</div>
     <button id="mfollow" class="btn small mfollow" hidden></button>
+    ${mapProfHtml()}
     ${M.show ? showBar() : ''}
     <div id="mbusy" class="mbusy" hidden>${esc(t('Loading…'))}</div>`;
 }
@@ -76,7 +77,7 @@ async function mapInit() {
   if ($('#mpanel')) $('#mpanel').innerHTML = mapPanel();
   if (M.map) { M.map.remove(); M.map = null; }
   // light for old tablets: one canvas, no animations; touch zoom is ours (mapPinch)
-  M.map = L.map('map', {preferCanvas: true, renderer: L.canvas({padding: 0.1}), zoomControl: true, minZoom: 4,
+  M.map = L.map('map', {preferCanvas: true, renderer: L.canvas({padding: 0.1, tolerance: 6}), zoomControl: true, minZoom: 4,
                         touchZoom: false, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false,
                         inertia: false, bounceAtZoomLimits: false, worldCopyJump: false});
   M.tiles = null; M.tour = null; mapTiles();
@@ -97,6 +98,8 @@ async function mapInit() {
   M.map.on('contextmenu', e => mapRadial(e.latlng));   // right click on desktop
   mapPinch();
   liveMapAttach();
+  M.profMk = null;
+  if (S.map.prof && $('#mprof')) mapProfOpen();
   mapLoad();
 }
 // Pinch: while the fingers move, the whole map pane is scaled as ONE 2D-transformed element (cheap for old GPUs);
@@ -230,7 +233,8 @@ function mapDraw(d, z) {
   }
   const p = plan();
   if (p && !M.show && S.map.layers.includes('route')) {   // a shown plan/leg replaces the active route
-    L.polyline(p.wpts.map(w => [w.lat, w.lon]), {color: SYM_C.route, weight: 4, bubblingMouseEvents: false}).addTo(M.vec);   // the "magenta line"
+    L.polyline(p.wpts.map(w => [w.lat, w.lon]), {color: SYM_C.route, weight: 4, bubblingMouseEvents: false})
+      .on('click', e => mapRouteTap(e.latlng)).addTo(M.vec);   // the "magenta line"; a tap shows that point on the profile
     p.wpts.forEach(w => L.circleMarker([w.lat, w.lon], {radius: 5, color: SYM_C.route, fillColor: '#fff', fillOpacity: 1, weight: 2, bubblingMouseEvents: false})
       .bindTooltip(esc(w.id), {permanent: z >= 7 && p.wpts.length <= 40, direction: 'right', className: 'mlbl'})
       .bindPopup(pp(w.id, t('Flight plan'), 'acc', w.comment || w.name, [[t('Altitude'), w.alt ? U.alt(w.alt) : ''], ['MC', w.crs ? w.crs + '°' : ''],
@@ -293,6 +297,7 @@ function mapClickAirspace(e) {   // airspaces overlap: list all those under the 
       ${a.freq ? `<div class="kv"><span class="k">${esc(a.com || 'Freq')}</span><span>${fq(a.freq)}</span></div>` : ''}</div>`).join('')}</div>`);
 }
 function mapPanelClick(tg) {
+  if (tg.dataset.mp === 'prof') return mapProfToggle(!S.map.prof);
   if (tg.dataset.mp === 'legend') { S.map.legend = !S.map.legend; mapSave(); $('#mpanel').innerHTML = mapPanel(); return; }
   if (tg.dataset.mp) { S.map.panel = !S.map.panel; mapSave(); $('#mpanel').innerHTML = mapPanel(); return; }
   if (tg.dataset.ml) { const k = tg.dataset.ml, i = S.map.layers.indexOf(k); if (i >= 0) S.map.layers.splice(i, 1); else S.map.layers.push(k); }
@@ -391,4 +396,54 @@ function aptMap(x) {
   S.map.view = {c: {lat, lng: lon}, z: 15}; S.map.follow = false; mapSave();
   location.hash = '#/map';
   return true;
+}
+
+// ------------------------------------------------------------ vertical profile drawer (DESIGN.md §10)
+// The profile of the active plan at the bottom of the map. A tap on the profile marks that point on the route; a tap on
+// the route moves the profile's cursor there.
+function mapProfHtml() {
+  if (!plan() || M.show) return '';
+  return `<button class="btn small mprofbtn ${S.map.prof ? 'on' : ''}" data-mp="prof">${S.map.prof ? '✕' : '⛰'} ${esc(t('Profile'))}</button>
+    <div id="mprof" class="mprof profroot" ${S.map.prof ? '' : 'hidden'}><div class="profbox"><div class="empty">${esc(t('Loading…'))}</div></div><div class="proflive" hidden></div><div class="profinfo mut"></div></div>`;
+}
+function mapProfToggle(open) {
+  S.map.prof = open; mapSave();
+  const d = $('#mprof'), b = $('.mprofbtn');
+  if (!d) return;
+  d.hidden = !open;
+  $('#view').classList.toggle('profopen', open);
+  b.classList.toggle('on', open);
+  b.textContent = (open ? '✕ ' : '⛰ ') + t('Profile');
+  if (open) mapProfOpen();
+  else if (M.profMk) { M.map.removeLayer(M.profMk); M.profMk = null; }
+}
+function mapProfOpen() {
+  $('#view').classList.add('profopen');
+  profMount($('#mprof'), {height: 150, onPick: i => mapProfMark(i, true)});
+}
+function mapProfHeight() {   // the drawer grows with the live line: keep the buttons and the attribution above it
+  const d = $('#mprof'), v = $('#view');
+  if (d && v && !d.hidden) v.style.setProperty('--mprofh', d.offsetHeight + 'px');
+}
+function mapProfMark(i, pan) {   // sample i of the profile on the map
+  if (!M.map || !S.prof || !S.prof.ll || !S.prof.ll[i]) return;
+  const ll = S.prof.ll[i];
+  if (!M.profMk) M.profMk = L.circleMarker(ll, {radius: 7, color: '#fff', weight: 3, fillColor: SYM_C.route, fillOpacity: 1, interactive: false}).addTo(M.map);
+  else M.profMk.setLatLng(ll);
+  if (pan && !M.map.getBounds().pad(-0.1).contains(ll)) M.map.panTo(ll, {animate: false});
+}
+async function mapRouteTap(ll) {
+  if (!S.map.prof) mapProfToggle(true);
+  try { await profLoad(); } catch (e) { return; }
+  const P = S.prof;
+  if (!P || !P.ll || !P.ll.length) return;
+  const k = Math.cos(ll.lat * Math.PI / 180);
+  let best = 0, bd = Infinity;
+  P.ll.forEach((q, i) => {
+    const d = (q[0] - ll.lat) ** 2 + ((q[1] - ll.lng) * k) ** 2;
+    if (d < bd) { bd = d; best = i; }
+  });
+  const root = $('#mprof');
+  if (root && root._x) profCursor(root, best); else if (root) root._cur = best;
+  mapProfMark(best, false);
 }

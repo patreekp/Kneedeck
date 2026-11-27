@@ -1,7 +1,7 @@
 """Aircraft profiles (P7c): one JSON file per aircraft in `<data>/content/aircraft/<id>.json`, examples shipped in
 `kneedeck/examples/aircraft/`. The tablet picks the profile whose keywords appear in the aircraft name of the
 simulator or of the plan (or the one chosen by hand) and uses it for the fuel tool, the kneeboard, the checklist
-and short runways."""
+and short runways; climb and descent for the vertical profile."""
 
 from __future__ import annotations
 
@@ -24,9 +24,14 @@ FIELDS = [
     Field("taxi", "float", "ac.taxi", 0.0, help="ac.taxi.help"),
     Field("reserve_min", "int", "ac.reserve_min", 45),
     Field("min_rwy", "int", "ac.min_rwy", 0, help="ac.min_rwy.help"),
+    Field("climb_fpm", "int", "ac.climb_fpm", 0, help="ac.climb_fpm.help"),
+    Field("climb_kt", "int", "ac.climb_kt", 0, help="ac.climb_kt.help"),
+    Field("descent_fpm", "int", "ac.descent_fpm", 0, help="ac.descent_fpm.help"),
+    Field("descent_kt", "int", "ac.descent_kt", 0, help="ac.descent_kt.help"),
     Field("notes", "text", "ac.notes", ""),
 ]
-LIMITS = {"tas": 1000, "ff": 10000, "capacity": 100000, "taxi": 10000, "reserve_min": 600, "min_rwy": 20000}
+LIMITS = {"tas": 1000, "ff": 10000, "capacity": 100000, "taxi": 10000, "reserve_min": 600, "min_rwy": 20000,
+          "climb_fpm": 10000, "climb_kt": 1000, "descent_fpm": 10000, "descent_kt": 1000}
 
 
 def normalize(values: dict) -> dict:

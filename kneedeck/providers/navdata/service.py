@@ -123,6 +123,9 @@ class Navdata:
     def route_atc(self, points: list[tuple[float, float]], cruise_ft: float | None) -> list[dict]:
         return self.pm.first("navdata", "route_atc", points, cruise_ft, capability="airspaces") or []
 
+    def route_airspaces(self, samples: list[tuple[float, float, float]]) -> list[dict]:
+        return self.pm.first("navdata", "route_airspaces", samples, capability="airspaces") or []
+
 
 def _ranker(q: str):
     up, low = q.upper(), q.lower()

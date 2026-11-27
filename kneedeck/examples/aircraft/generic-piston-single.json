@@ -12,5 +12,9 @@
  "taxi": 1.5,
  "reserve_min": 45,
  "min_rwy": 1800,
+ "climb_fpm": 700,
+ "climb_kt": 75,
+ "descent_fpm": 500,
+ "descent_kt": 110,
  "notes": "Round numbers for a 4-seat trainer, written for Kneedeck: use the figures of your aircraft."
 }

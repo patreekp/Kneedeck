@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var t = KD.t, esc = KD.esc, $ = KD.$;
-  var KINDS = ["navdata", "plans", "charts", "weather", "tiles", "sim"];
+  var KINDS = ["navdata", "plans", "charts", "weather", "tiles", "terrain", "sim"];
   var state = null;
 
   function load(cb) {

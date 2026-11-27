@@ -37,7 +37,7 @@ from .providers import builtin  # noqa: F401 - registers the built-in providers
 from .providers.manager import ProviderManager
 from .providers.navdata.service import Navdata
 from .providers.plans.service import Plans
-from .providers.services import Charts, Tiles, Weather
+from .providers.services import Charts, Terrain, Tiles, Weather
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
 
@@ -97,6 +97,7 @@ def create_app(settings: Settings) -> FastAPI:
     app.state.charts = Charts(app.state.providers)
     app.state.weather = Weather(settings, app.state.providers, app.state.navdata)
     app.state.tiles = Tiles(settings, app.state.providers)
+    app.state.terrain = Terrain(settings, app.state.providers)
     app.state.tour_export = AutoExport(lambda: _tour_ctx(app))
     app.state.live = LiveHub()
     app.state.replay = Replay(app.state.live)

@@ -12,5 +12,9 @@
  "taxi": 5,
  "reserve_min": 45,
  "min_rwy": 3000,
+ "climb_fpm": 1500,
+ "climb_kt": 160,
+ "descent_fpm": 1500,
+ "descent_kt": 230,
  "notes": "Round numbers for a 6-seat pressurised turboprop, written for Kneedeck: use the figures of your aircraft."
 }

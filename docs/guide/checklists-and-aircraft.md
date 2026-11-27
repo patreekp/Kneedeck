@@ -41,13 +41,15 @@ starting point: compare it with the PDF and correct it.
 ## Aircraft profiles
 
 A profile describes an aircraft: name, **keywords**, registration, callsign, **checklist**, cruise TAS, fuel flow,
-fuel unit and type, usable fuel, taxi fuel, final reserve, **minimum runway**, notes.
+fuel unit and type, usable fuel, taxi fuel, final reserve, **minimum runway**, **climb and descent** (rate and ground
+speed), notes.
 
 - **Picked by itself**: the profile whose keywords (comma-separated, e.g. `TBM 850, TBM850`) appear in the aircraft
   name sent by the simulator, or in the plan's aircraft. On the Flight page you can choose one by hand (per tablet).
 - **Used by**: the fuel tool (trip time at the profile's TAS, fuel flow, reserve, taxi, maximum fuel), the kneeboard
   (aircraft, registration, callsign), Checklists (opens the profile's checklist) and the airport pages (runways
-  shorter than the minimum are marked **short**).
+  shorter than the minimum are marked **short**) and the vertical profile (top of climb and top of descent; without
+  climb and descent figures it uses 500 ft/min at 80% of the cruise TAS and a 3° descent, marked *generic*).
 
 ## Sharing: packages
 

@@ -13,6 +13,23 @@ in use (automatic from the aircraft name, or chosen here). Below: a card per air
 elevation, a **TWR** / **uncontrolled** tag), the route with courses and distances, the ATC sectors along the route
 and the airport charts.
 
+![Vertical profile](../img/profile.png)
+
+The **vertical profile** under the title: the terrain along the route, the planned altitude (magenta) with the top of
+climb and top of descent (**TOC**, **TOD**, from the aircraft profile's climb and descent), the waypoints, the highest
+terrain of each leg and the airspaces crossed (classes A–D and prohibited / restricted / danger areas, from a data
+source with airspaces such as Little Navmap, in the map's colours). Where the planned altitude is less than the
+*terrain margin* (General settings, 1000 ft by default) above the terrain, the line is red; the first part of the climb
+and the last part of the descent, below the margin, are not checked. The dashed amber steps are the **safe level** of
+each leg: the highest terrain within a corridor on each side of the track (General settings, 5 NM by default) plus the
+terrain margin, rounded up to 100 ft; the plan table shows it in the **Safe** column, red when the planned altitude is
+lower. Tap the profile for distance, terrain, planned altitude, clearance, safe level and the airspaces at that point.
+With the Live module the aircraft is drawn on the profile at its altitude, with the altitude flown since the start;
+a line above the values gives its height above the ground, the highest terrain in the next 10 NM and the leg's safe
+level. More than 5 NM from the route it is shown as *off route*. The terrain comes from
+the GLOBE files (Little Navmap's folder is found by itself, or *Download* in the configuration) or, when there are none,
+from the Open-Meteo service, once per route.
+
 ## Airports
 
 ![Airport](../img/airport.png)

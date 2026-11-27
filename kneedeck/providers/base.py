@@ -1,6 +1,6 @@
 """Provider plugin base (DESIGN.md §3.2).
 
-A provider is a class with a `kind` (navdata, plans, charts, weather, tiles, sim), an `id`, a settings
+A provider is a class with a `kind` (navdata, plans, charts, weather, tiles, terrain, sim), an `id`, a settings
 schema and a `health()` check. Kind-specific methods (e.g. `airport(icao)` for navdata) are defined by
 each kind's interface in its sub-package. Providers are registered with `@register`.
 """
@@ -16,7 +16,7 @@ from ..schema import Field, coerce
 if TYPE_CHECKING:
     from ..config import Settings
 
-KINDS = ("navdata", "plans", "charts", "weather", "tiles", "sim")
+KINDS = ("navdata", "plans", "charts", "weather", "tiles", "terrain", "sim")
 
 OK, WARNING, ERROR = "ok", "warning", "error"
 

@@ -14,6 +14,11 @@ Switch on a navdata source in `/config` → Data sources: Little Navmap (on the 
 OurAirports (*Download*). An airport the simulator calls differently from the real world is matched through Little
 Navmap's aliases when available.
 
+**The vertical profile has no terrain.**
+Switch on a terrain source in `/config` → Data sources → Terrain: GLOBE (set the folder, or *Download*) or Open-Meteo
+(needs internet on the server the first time a route is shown). Without a cruise altitude in the plan there is no
+planned line; without climb and descent in the aircraft profile, top of climb and descent use generic values.
+
 **No live position.**
 Switch on the Live module. On the simulator PC Kneedeck (or the agent) needs `SimConnect.dll`: it looks in Little
 Navmap's folder and the MSFS SDK; otherwise choose it in the agent's tray menu. The agent's menu shows the simulator

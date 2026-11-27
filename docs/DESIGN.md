@@ -54,6 +54,7 @@ Not goals for now: a standalone tablet mode without a server; real-world navigat
                  │    charts:   PDF folders · amdbgen                                       │
                  │    weather:  aviationweather.gov                                         │
                  │    tiles:    OpenStreetMap · CARTO                                       │
+                 │    terrain:  GLOBE tiles · online elevation service                      │
                  │                                                                          │
                  │  modules (switches): live · logbook · tour · checklists · kneeboard      │
                  └───────────────▲───────────────────────────────▲──────────────────────────┘
@@ -203,7 +204,42 @@ NDB dotted circle; IFR waypoints open triangles, VFR reporting points filled tri
 the FAA colours, prohibited / restricted / danger areas red; the active plan as the magenta line. VFR points are shown
 near the route first and all of them only when zoomed in. The legend: [the map](guide/map.md#symbols-and-colours).
 
-## 10. Packaging and release
+## 10. Vertical profile
+
+A side view of the flight: the terrain under the route, the planned altitude, the waypoints and, in flight, the
+aircraft. One component used in two places:
+
+- **Flight page**, under the route: the plan as planned.
+- **Map**, in a drawer at the bottom that opens and closes: the same profile with the live aircraft and the terrain
+  ahead. Touching the profile marks the point on the map and the other way round.
+
+Content, in phases:
+
+1. Terrain along the route; the planned altitude (cruise and the plan's waypoint altitudes); waypoint names; airport
+   elevations; the highest terrain of each leg. Where the planned altitude is less than a margin (a setting) above
+   the terrain, that part of the line is red.
+2. Top of climb and top of descent from the aircraft profile's climb and descent (rate and ground speed; generic values,
+   shown as such, when the profile has none): the planned altitude is the lowest of the en-route line, the climb from
+   the departure and the descent to the arrival. The airspaces crossed by the route as bands with their lower and
+   upper limits, when the navdata source has them (classes A-D and special use; class E-G and ATC sectors would
+   cover the whole drawing).
+3. With the Live module: the aircraft projected on the route (nearest sample, off route beyond 5 NM), the altitude
+   actually flown, its height above the ground (from the simulator when it sends it), the terrain ahead.
+4. The safe level of each leg: the highest terrain in a corridor on each side of the track (a setting, 5 NM by
+   default) plus the terrain margin, rounded up to 100 ft. Little Navmap computes its safe altitude from the terrain
+   too, so this works with any terrain source; the corridor is sampled on a grid of about 1 NM.
+
+**Terrain** is a new provider kind, like the others optional and in an order set in the configuration page:
+
+1. **GLOBE tiles** (NOAA, about 1 km): a local folder. Little Navmap uses the same files for its profile, so its folder
+   can be reused; otherwise *Download* fetches them.
+2. **An online elevation service** (e.g. OpenTopoData or Open-Meteo, Copernicus data at about 90 m) when no local
+   tiles are there. The server samples the route and caches the result per plan, so the profile works offline in flight.
+
+The server returns the sampled profile (`GET /api/profile`); the client only draws it. Without any terrain source the
+profile still shows the planned altitude and the airport elevations.
+
+## 11. Packaging and release
 
 - **Windows**: PyInstaller one-folder build with `Kneedeck.exe` (server + tray) and `Kneedeck Agent.exe`.
 - **Docker**: image built from `packaging/Dockerfile`, data in a `/data` volume, host network for discovery.
@@ -211,15 +247,17 @@ near the route first and all of them only when zoomed in. The legend: [the map](
 - **CI**: lint and tests on every push; building the three artifacts on a tag and an update check against releases are
   planned.
 
-## 11. Legal
+## 12. Legal
 
 - Licence: GPL-3.0-or-later.
 - Third parties: OpenStreetMap tile usage policy, CARTO terms and attribution, aviationweather.gov, OurAirports (public
   domain), Little Navmap's database (the user's own file, read-only), AMDB Bridge and its data sources, ChartFox and
   SimBrief API terms (to check before using them), `pdfminer.six` (MIT), `pygeomag` (MIT).
+- Terrain: GLOBE (NOAA); the terms of the online elevation services (and of Copernicus data) to check before using
+  them.
 - Disclaimer: for flight simulation only, not for real-world navigation (README, documentation, first start).
 
-## 12. Development phases
+## 13. Development phases
 
 | Phase | Content | State |
 |---|---|---|
@@ -233,5 +271,6 @@ near the route first and all of them only when zoomed in. The legend: [the map](
 | P7 Content | Checklist editor, PDF import, aircraft profiles, packages | done |
 | — | Flights page (planning, tour, logbook linked), map symbology, documentation | done |
 | P8 SimBrief | SimBrief OFP as a plan source | planned |
+| P9 Vertical profile | Terrain providers (GLOBE, online), profile on the Flight page and on the map, TOC / TOD, airspaces, the live aircraft, safe level per leg | done |
 | Acceptance | The Windows build on a clean PC (no Python, no Little Navmap): install and fly with a double-click | in progress |
 | Later | Standalone tablet mode, X-Plane adapter, plugin API, shared content library, more languages | ideas |
